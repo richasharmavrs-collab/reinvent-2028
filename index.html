@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172b3a">
+<meta name="description" content="Your 60-day personal reinvention tracker.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>REINVENT 2028</title>
+<style>
+:root{--ink:#172b3a;--muted:#687783;--paper:#f5f7f8;--card:#fff;--line:#e1e7eb;--green:#16845b;--pale:#e9f5ef;--gold:#d99a32}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{background:var(--ink);color:white;padding:22px 18px 20px;position:sticky;top:0;z-index:5}
+.head{max-width:850px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:850;letter-spacing:.13em;font-size:19px}.tag{color:#c7d5df;font-size:12px}
+.pill{border:1px solid #6b8291;border-radius:30px;padding:5px 10px;font-size:12px;color:#e5edf2}
+main{max-width:850px;margin:18px auto;padding:0 14px 50px}
+.hero{background:linear-gradient(135deg,#203e50,#172b3a);color:white;border-radius:18px;padding:20px;margin-bottom:16px}
+.hero h1{font-size:24px;margin:0 0 5px}.hero p{margin:0;color:#d1dce3}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{background:#ffffff13;border:1px solid #ffffff22;border-radius:12px;padding:10px}.stat b{display:block;font-size:23px}.stat span{font-size:11px;color:#d1dce3}
+.progress{height:8px;background:#dfe6e9;border-radius:20px;overflow:hidden;margin:12px 0}.progress>i{display:block;height:100%;background:var(--green);width:0}
+.tabs{display:flex;gap:7px;overflow:auto;margin:14px 0;padding-bottom:4px}
+.tab{border:1px solid var(--line);background:white;border-radius:30px;padding:9px 13px;white-space:nowrap;color:var(--ink)}
+.tab.active{background:var(--ink);color:white;border-color:var(--ink)}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:13px;box-shadow:0 2px 8px #172b3a08}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.small{font-size:12px}
+h2{font-size:19px;margin:0 0 8px}h3{font-size:15px;margin:0 0 8px}
+.task{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}
+.task input{width:19px;height:19px;accent-color:var(--green);margin-top:2px;flex-shrink:0}
+.task.done .tasktext{text-decoration:line-through;color:#84919a}
+textarea,input[type=text],input[type=date],select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:white;color:var(--ink)}
+textarea{min-height:100px;resize:vertical}
+.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--ink);color:white;font-weight:650}
+.btn.green{background:var(--green)}.btn.light{background:#edf2f4;color:var(--ink)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.badge{font-size:11px;padding:4px 8px;border-radius:20px;background:#edf2f4;color:#50616d}.badge.done{background:var(--pale);color:var(--green)}
+select{max-width:100%}.score{display:grid;grid-template-columns:1fr 70px;gap:12px;align-items:center;margin:12px 0}
+.score input{width:100%}.score b{text-align:right}
+.daynav{display:flex;gap:8px;align-items:center}.daynav button{border:1px solid var(--line);background:white;border-radius:9px;padding:8px 11px}
+.weekrow{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;background:#fff}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+@media(min-width:650px){main{padding:0 20px 60px}.hero{padding:25px}.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div><div class="brand">REINVENT 2028</div><div class="tag">560 days. One new professional identity.</div></div><span class="pill">PRIVATE · ON THIS DEVICE</span></div></header>
+<main>
+<section class="hero">
+  <div class="row"><div><div class="small" style="color:#c7d5df">YOUR REINVENTION SPRINT</div><h1 id="heroTitle">Day 1 of 60</h1><p id="heroDate">Your first step starts here.</p></div><span class="pill" id="phase">PHASE 1</span></div>
+  <div class="stats"><div class="stat"><b id="completedDays">0</b><span>DAYS CLOSED</span></div><div class="stat"><b id="taskCount">0%</b><span>TASKS COMPLETED</span></div><div class="stat"><b id="daysLeft">60</b><span>DAYS IN SPRINT</span></div></div>
+  <div class="progress"><i id="overallBar"></i></div>
+  <div class="small" style="color:#d1dce3" id="progressLabel">Your progress is saved automatically on this device.</div>
+</section>
+<nav class="tabs">
+<button class="tab active" data-tab="today">Today</button><button class="tab" data-tab="journal">Journal</button><button class="tab" data-tab="weekly">Weekly reviews</button><button class="tab" data-tab="scorecard">Niche scorecard</button><button class="tab" data-tab="settings">Settings</button>
+</nav>
+<section class="panel active" id="today">
+ <div class="card">
+  <div class="row"><div><div class="small muted" id="weekLabel">WEEK 1 · DISCOVERY</div><h2 id="dayTitle">Understand the opportunity landscape</h2></div><span class="badge" id="dayStatus">IN PROGRESS</span></div>
+  <p class="muted" id="dayIntro">Explore the landscape and identify where value is created.</p>
+  <div class="daynav"><button id="prevDay">← Previous</button><select id="daySelect" aria-label="Choose day"></select><button id="nextDay">Next →</button></div>
+ </div>
+ <div class="card"><h3>Today's tasks</h3><div id="tasks"></div><div class="actions"><button class="btn green" id="closeDay">Close this day</button><button class="btn light" id="reopenDay">Reopen day</button></div><p class="small muted" id="closeHint">Tick off what you completed, then close the day. You can reopen it later.</p></div>
+ <div class="card"><h3>Daily notes</h3><p class="small muted">Capture what you learnt, ideas, blockers or questions.</p><textarea id="dayNotes" placeholder="What did I learn today? What surprised me? What should I follow up?"></textarea><div class="actions"><button class="btn" id="saveNotes">Save notes</button><span class="small muted" id="saveStatus" aria-live="polite"></span></div></div>
+</section>
+<section class="panel" id="journal">
+ <div class="card"><h2>Daily journal</h2><p class="muted">Review your notes and completion history by day.</p><select id="journalSelect"></select><div id="journalEntry" style="margin-top:12px"></div></div>
+</section>
+<section class="panel" id="weekly">
+ <div class="card"><h2>Weekly reviews</h2><p class="muted">Pause once a week to assess learning, output and energy.</p><div id="weeklyList"></div></div>
+</section>
+<section class="panel" id="scorecard">
+ <div class="card"><h2>60-day niche evaluation</h2><p class="muted">Rate each dimension from 1–10 as evidence develops. Initial scores are blank; don't score from assumptions.</p><div id="scorecards"></div><div class="actions"><button class="btn" id="saveScores">Save evaluation</button></div><p class="small muted" id="scoreStatus"></p></div>
+</section>
+<section class="panel" id="settings">
+ <div class="card"><h2>Your sprint settings</h2><label class="small muted" for="startDate">Sprint start date</label><input type="date" id="startDate"><p class="small muted">Day 1 is anchored to this date. You can start today or choose another date.</p><div class="actions"><button class="btn" id="saveStart">Save start date</button><button class="btn light" id="exportData">Export my data</button><button class="btn light" id="importBtn">Import backup</button><input type="file" id="importFile" accept="application/json" hidden></div><p class="small muted">All records stay in this browser's local storage. Clearing browser data or changing devices can erase them; export backups regularly.</p><div class="actions"><button class="btn light" id="resetApp">Reset all app data</button></div></div>
+</section>
+<footer>REINVENT 2028 · Your progress belongs to you. Export a backup regularly.</footer>
+</main>
+<script>
+const weeks=[
+["Discovery","Understand the opportunity landscape","Map the market, people, business models and unmet needs."],
+["AI exploration","Experiment with AI","Learn by building small workflows that solve real problems."],
+["Child nutrition","Test the education opportunity","Explore evidence-based child nutrition and parent education."],
+["Business intelligence","Test your research capabilities","Create a concise, decision-useful industry intelligence report."],
+["Creation","Start creating in public","Turn learning into useful, publishable content."],
+["Market validation","Find out what people actually want","Talk to potential customers and validate real problems."],
+["Deep dive","Choose your two strongest contenders","Compare the strongest opportunities using evidence."],
+["Decision","Select your next identity","Choose a primary niche and define the next six months."]
+];
+const tasks=[
+[
+["Set up a reinvention workspace and create folders for AI, child nutrition and business intelligence.","Write down what you want your professional life to look like by July 2028.","List your current strengths, skills and experiences that could transfer to a new niche."],
+["Find five AI education, automation or consulting businesses.","Record what each offers, who it serves and how it appears to make money."],
+["Find five child nutrition or parent-education businesses, prioritising Indian examples.","Record their audiences, products, pricing and content themes."],
+["Find five research, market intelligence or advisory businesses.","Record their deliverables, clients and commercial model."],
+["Identify three credible experts or practitioners in each niche.","Follow them and save two useful resources from each field."],
+["Compare the customer problems each niche addresses.","Write down three problems in each niche that appear underserved."],
+["Create a one-page opportunity snapshot for each niche.","Write your initial questions and assumptions to test."]
+],
+[
+["Create or organise accounts for ChatGPT, Claude and Gemini; compare the same research task in each.","Record where each tool is useful and where it makes mistakes."],
+["Practise prompting: ask for a structured explanation, critique it and improve the prompt.","Save three reusable prompts for research, summarisation and ideation."],
+["Use AI to research a topic and verify at least five important claims against original sources.","Record errors, missing context and verification steps."],
+["Try NotebookLM with a small set of trustworthy source documents.","Create a source-grounded summary and note where citations help."],
+["Explore Make or n8n and understand triggers, actions and workflows.","Sketch one repetitive task that could be automated."],
+["Build a small workflow or prototype that saves time on a real task.","Capture what worked, what failed and the next improvement."],
+["Create a short demo or written case note for your best AI experiment.","List three business use cases where this could create measurable value."]
+],
+[
+["Read an authoritative overview of child nutrition and age-specific needs.","Create a glossary of 15 important terms."],
+["Study balanced diets, food groups and dietary diversity for children.","Draft a simple parent-friendly explainer."],
+["Study common nutrient deficiencies and the limits of general online advice.","List reliable sources and when families should seek clinical guidance."],
+["Explore picky eating, food exposure and responsive feeding using reputable guidance.","Write five practical, non-judgemental parent tips."],
+["Study Indian dietary guidance and culturally familiar meal patterns.","Create a sample educational meal-planning framework, not an individual prescription."],
+["Review five Indian parent-education accounts or services.","Identify what they explain well and what parents still find confusing."],
+["Draft a five-page educational guide for parents and fact-check every health claim.","Add clear scope limits and references; do not present it as personalised dietetic advice."]
+],
+[
+["Choose one industry: fintech, AI, consumer technology or financial services.","Write why the industry is worth studying."],
+["Select 20 companies and group them by business model or sub-sector.","Create a structured company map."],
+["Study five companies using annual reports or investor presentations.","Record products, customers, revenue drivers and strategic priorities."],
+["Research competitors and the industry's value chain.","Create a simple competitive landscape."],
+["Identify five important trends and support each with credible evidence.","Separate facts, interpretation and speculation."],
+["Identify three business opportunities or risks emerging from the research.","Explain who is affected and why it matters."],
+["Build a 10-slide executive intelligence presentation.","Include sources, implications and open questions."]
+],
+[
+["Choose a clear audience and content promise for each of the three niches.","Draft one sentence explaining the value of each."],
+["Create two short AI microlearning posts with one practical takeaway each.","Make them understandable without specialist knowledge."],
+["Create two child nutrition educational posts with credible references.","Avoid diagnosing, prescribing or making unsupported claims."],
+["Create two business intelligence posts with a clear insight and implication.","Use original analysis rather than generic summaries."],
+["Create three more posts in the format you enjoyed most.","Test a carousel, a short text post and a short video script."],
+["Edit all content for accuracy, clarity and usefulness.","Ask one trusted reader for feedback."],
+["Publish or prepare a batch of ten pieces of content.","Record which topics felt easiest and most meaningful to create."]
+],
+[
+["Identify five potential users or customers for AI learning or workflow help.","Prepare neutral questions about their current challenges."],
+["Speak to five people about AI tools, workflow friction or learning needs.","Record exact problems, not just compliments."],
+["Identify five parents or caregivers who may use educational nutrition resources.","Prepare questions about confusion, trust and existing solutions."],
+["Speak to five parents or caregivers.","Record recurring questions and what they currently rely on."],
+["Identify five professionals who use or buy industry research or intelligence.","Prepare questions about decisions they need help making."],
+["Speak to five professionals or business buyers.","Record what information is hard to obtain and what they might pay to solve."],
+["Summarise all 15 conversations.","Rank recurring problems by urgency, frequency and willingness to pay."]
+],
+[
+["Review your evidence from the first six weeks.","Choose the two strongest niches to investigate further."],
+["For contender one, map five competitors and their offerings in more depth.","Identify one possible differentiation angle."],
+["For contender two, map five competitors and their offerings in more depth.","Identify one possible differentiation angle."],
+["Estimate realistic startup costs, time requirements and routes to first revenue for both.","State assumptions clearly."],
+["Assess how much expertise, trust or credentials each niche requires.","Identify gaps you would need to close."],
+["Build a side-by-side comparison using interest, market demand, expertise and feasibility.","Use evidence from your experiments and conversations."],
+["Write a two-page recommendation: lead niche, runner-up, rationale and biggest risks.","List what evidence is still missing."]
+],
+[
+["Choose a provisional primary niche and define the audience you want to serve.","Write a one-sentence positioning statement."],
+["Define one painful, specific problem you want to solve.","Describe the outcome someone would pay for."],
+["Design one small product or service that could test the idea.","Keep the first version achievable in 30 days."],
+["Outline the knowledge and skills you need over the next six months.","Prioritise the five most important gaps."],
+["Define a practical weekly learning, building and publishing rhythm.","Protect a realistic eight-hour weekly commitment."],
+["Set three measurable milestones for the next 90 days.","Include one expertise milestone, one portfolio milestone and one market milestone."],
+["Complete your 60-day reflection and choose your next six-month direction.","Export your tracker data and write a short commitment to yourself."]
+]
+];
+const weeklyPrompts=[
+["What did I discover about the market? Which assumptions changed?","What did I create? What evidence did I collect?","What energised me and what drained me?","What are my three priorities next week?"],
+["Which AI tools did I actually learn to use?","Which prototype is useful enough to show someone?","Where did AI get things wrong, and how did I verify it?","What will I build next week?"],
+["What did I learn from authoritative sources?","Is my guide accurate, clear and appropriately scoped?","What questions do parents still struggle with?","What should I study next?"],
+["What did my industry map reveal?","Which insights are genuinely decision-useful?","What evidence is weak or missing?","What would make the report more valuable?"],
+["Which content was easiest to create?","What feedback or engagement did I receive?","What did I learn about explaining ideas clearly?","What will I test next week?"],
+["What problems repeated across conversations?","What evidence suggests willingness to pay?","What surprised me or challenged my assumptions?","Which problem deserves deeper validation?"],
+["Which two niches have the strongest evidence?","What is the strongest differentiation opportunity?","What are the biggest risks or capability gaps?","What evidence do I still need before choosing?"],
+["Which niche am I choosing and why?","What proof have I created in 60 days?","What is my first small commercial experiment?","What are my next 90-day commitments?"]
+];
+let data=load();
+let currentDay=1;
+function load(){try{return JSON.parse(localStorage.getItem("reinvent2028")||"{}")}catch(e){return {}}}
+function save(){localStorage.setItem("reinvent2028",JSON.stringify(data))}
+function dayRecord(n){data.days=data.days||{};data.days[n]=data.days[n]||{checks:{},notes:"",closed:false};return data.days[n]}
+function weekFor(n){return Math.min(7,Math.floor((n-1)/7))}
+function tasksFor(n){let w=weekFor(n),d=(n-1)%7;return tasks[w][d]}
+function render(){
+ const r=dayRecord(currentDay),w=weekFor(currentDay),d=(currentDay-1)%7;
+ document.getElementById("heroTitle").textContent=`Day ${currentDay} of 60`;
+ const start=data.startDate?new Date(data.startDate+"T12:00:00"):new Date();
+ const date=new Date(start);date.setDate(date.getDate()+currentDay-1);
+ document.getElementById("heroDate").textContent=date.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ document.getElementById("phase").textContent=`WEEK ${w+1}`;
+ document.getElementById("weekLabel").textContent=`WEEK ${w+1} · ${weeks[w][0].toUpperCase()}`;
+ document.getElementById("dayTitle").textContent=weeks[w][1];
+ document.getElementById("dayIntro").textContent=weeks[w][2];
+ document.getElementById("dayStatus").textContent=r.closed?"CLOSED":"IN PROGRESS";
+ document.getElementById("dayStatus").className="badge "+(r.closed?"done":"");
+ document.getElementById("dayNotes").value=r.notes||"";
+ let sel=document.getElementById("daySelect");sel.innerHTML="";
+ for(let i=1;i<=60;i++){let o=document.createElement("option");o.value=i;o.textContent=`Day ${i}`;if(i===currentDay)o.selected=true;sel.appendChild(o)}
+ let html="";tasksFor(currentDay).forEach((t,i)=>{html+=`<label class="task ${r.checks[i]?"done":""}"><input type="checkbox" data-task="${i}" ${r.checks[i]?"checked":""}><span class="tasktext">${esc(t)}</span></label>`});
+ document.getElementById("tasks").innerHTML=html;
+ document.getElementById("tasks").querySelectorAll("input").forEach(el=>el.addEventListener("change",e=>{r.checks[e.target.dataset.task]=e.target.checked;save();render()}));
+ document.getElementById("closeDay").disabled=r.closed;
+ document.getElementById("reopenDay").disabled=!r.closed;
+ document.getElementById("closeHint").textContent=r.closed?"This day is closed. Reopen it if you need to edit tasks or notes.":"Tick off what you completed, then close the day. You can reopen it later.";
+ const all=Object.values(data.days||{});let closed=all.filter(x=>x.closed).length;
+ let total=0,done=0;Object.values(data.days||{}).forEach(x=>{Object.values(x.checks||{}).forEach(v=>{total++;if(v)done++})});
+ document.getElementById("completedDays").textContent=closed;
+ document.getElementById("taskCount").textContent=(total?Math.round(done/total*100):0)+"%";
+ document.getElementById("daysLeft").textContent=60-closed;
+ document.getElementById("overallBar").style.width=(closed/60*100)+"%";
+ document.getElementById("progressLabel").textContent=`${closed} of 60 days closed · ${done} task checkmarks recorded`;
+ renderJournal();renderWeekly();renderScores();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.getElementById("daySelect").addEventListener("change",e=>{currentDay=+e.target.value;render()});
+document.getElementById("prevDay").onclick=()=>{currentDay=Math.max(1,currentDay-1);render()};
+document.getElementById("nextDay").onclick=()=>{currentDay=Math.min(60,currentDay+1);render()};
+document.getElementById("saveNotes").onclick=()=>{dayRecord(currentDay).notes=document.getElementById("dayNotes").value;save();document.getElementById("saveStatus").textContent="Saved on this device."};
+document.getElementById("closeDay").onclick=()=>{let r=dayRecord(currentDay);r.notes=document.getElementById("dayNotes").value;r.closed=true;save();render()};
+document.getElementById("reopenDay").onclick=()=>{dayRecord(currentDay).closed=false;save();render()};
+function renderJournal(){let s=document.getElementById("journalSelect");let old=+s.value||currentDay;s.innerHTML="";for(let i=1;i<=60;i++){let o=document.createElement("option");o.value=i;o.textContent=`Day ${i}${dayRecord(i).closed?" · Closed":""}`;s.appendChild(o)}s.value=old;showJournal(+s.value)}
+function showJournal(n){let r=dayRecord(n);let done=Object.values(r.checks||{}).filter(Boolean).length;document.getElementById("journalEntry").innerHTML=`<div class="badge ${r.closed?"done":""}">${r.closed?"CLOSED":"OPEN"}</div><p><b>${done}/2 tasks checked</b></p><div style="white-space:pre-wrap">${esc(r.notes||"No notes saved for this day yet.")}</div><div class="actions"><button class="btn light" id="openFromJournal">Open this day</button></div>`;document.getElementById("openFromJournal").onclick=()=>{currentDay=n;activate("today");render()}}
+document.getElementById("journalSelect").onchange=e=>showJournal(+e.target.value);
+function renderWeekly(){let html="";for(let w=0;w<8;w++){let from=w*7+1,to=Math.min(60,from+6),closed=0;for(let i=from;i<=to;i++)if(dayRecord(i).closed)closed++;let vals=data.reviews?.[w]||{};html+=`<div class="weekrow"><div class="row"><b>Week ${w+1}: ${weeks[w][0]}</b><span class="badge">${closed}/${to-from+1} days closed</span></div><p class="small muted">${weeks[w][1]}</p>`;weeklyPrompts[w].forEach((q,i)=>{html+=`<label class="small" style="display:block;margin:10px 0 4px">${esc(q)}</label><textarea data-review="${w}-${i}" style="min-height:58px">${esc(vals[i]||"")}</textarea>`});html+=`<div class="actions"><button class="btn light" data-saveweek="${w}">Save week ${w+1} review</button></div></div>`}document.getElementById("weeklyList").innerHTML=html;document.querySelectorAll("[data-saveweek]").forEach(b=>b.onclick=()=>{let w=+b.dataset.saveweek;data.reviews=data.reviews||{};data.reviews[w]=data.reviews[w]||{};document.querySelectorAll(`[data-review^="${w}-"]`).forEach(t=>data.reviews[w][t.dataset.review.split("-")[1]]=t.value);save();b.textContent="Saved ✓"})}
+const criteria=["Genuine intellectual curiosity","Commercial opportunity","Ability to build expertise","Independent income potential","Compatibility with family and work"];
+const niches=["AI & productivity","Child nutrition","Research-led business intelligence"];
+function renderScores(){let html="";niches.forEach((n,ni)=>{html+=`<div class="weekrow"><h3>${n}</h3>`;criteria.forEach((c,ci)=>{let v=data.scores?.[ni]?.[ci]??"";html+=`<div class="score"><label class="small">${c}</label><select data-score="${ni}-${ci}"><option value="">Not rated</option>${Array.from({length:10},(_,i)=>`<option value="${i+1}" ${+v===i+1?"selected":""}>${i+1}</option>`).join("")}</select></div>`});let vals=data.scores?.[ni]||[];let rated=vals.filter(x=>x!==""&&x!=null);let avg=rated.length?(rated.reduce((a,b)=>a+Number(b),0)/rated.length).toFixed(1):"—";html+=`<p class="small muted">Simple average of rated dimensions: <b>${avg}/10</b></p></div>`});document.getElementById("scorecards").innerHTML=html}
+document.getElementById("saveScores").onclick=()=>{data.scores=[[],[],[]];document.querySelectorAll("[data-score]").forEach(el=>{let [n,c]=el.dataset.score.split("-");data.scores[n][c]=el.value===""?"":+el.value});save();document.getElementById("scoreStatus").textContent="Evaluation saved on this device."};
+function activate(id){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id))}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>activate(b.dataset.tab));
+document.getElementById("startDate").value=data.startDate||new Date().toISOString().slice(0,10);
+document.getElementById("saveStart").onclick=()=>{data.startDate=document.getElementById("startDate").value;save();render();alert("Sprint start date saved.")};
+document.getElementById("exportData").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="reinvent-2028-backup.json";a.click();URL.revokeObjectURL(a.href)};
+document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
+document.getElementById("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let imported=JSON.parse(await f.text());if(!imported||typeof imported!=="object")throw Error();data=imported;save();render();alert("Backup imported.")}catch(err){alert("That backup file could not be read.")}};
+document.getElementById("resetApp").onclick=()=>{if(confirm("Delete all REINVENT 2028 progress on this device? Export a backup first if you may need it.")){localStorage.removeItem("reinvent2028");data={};currentDay=1;render()}};
+if(!data.startDate){data.startDate=new Date().toISOString().slice(0,10);save()}
+render();
+if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+</body></html>
